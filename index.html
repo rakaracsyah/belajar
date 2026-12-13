@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap SKD CPNS 2027</title>
+<meta name="claude:search" content="Planner belajar interaktif untuk persiapan SKD CPNS dengan target skor 500 dari 550. Pengguna mencentang tugas harian, melihat tugas hari ini dan hitung mundur ujian, mencatat skor tryout dengan grafik, mengisi error log dengan jadwal review berkala, dan memantau checklist materi serta kesiapan. Tampilan biru laut gelap dengan aksen merah muda, mirip study planner atau dasbor belajar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:light-dark(#f4f7fb,#06182b);--card:light-dark(#fff,#0f2e4d);--ink:light-dark(#0a2540,#eaf4ff);--mute:light-dark(#4a6178,#9fb6cc);--line:light-dark(#d7e1ec,#1d4266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px);font-weight:600}h3{font-size:19px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 24px}
+button,input,select{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{font-size:13px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:light-dark(#e6f4ff,#163a5e);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:#fff;padding:28px 0 44px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;font-size:14px;color:var(--sky)}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:300;margin-bottom:14px}.hero h1 b{font-weight:700}
+.hero p{color:#cfe6fa;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.stat{border-top:2px solid var(--sky);padding-top:8px}.stat b{display:block;font-size:clamp(26px,4vw,40px);font-weight:300;line-height:1.1}.stat span{font-size:13px;color:#a9cbe6}
+.prog{height:10px;background:#183c60;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pink);width:0}
+.today{background:#fff;color:var(--sea);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.today .when{font-size:14px;color:#4a6178}.today h3{font-size:24px}
+.blocks{display:flex;flex-wrap:wrap;gap:6px}.blocks span{background:#e6f4ff;border-radius:8px;padding:4px 10px;font-size:14px}
+.tnav{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.today .btn{background:#f4f7fb;color:var(--sea);border-color:#d7e1ec}.today .btn.p{background:var(--pink);color:#fff;border-color:var(--pink)}
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto}
+nav.sec a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}nav.sec a:hover{background:var(--card)}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:899px){nav.sec{position:static}}
+</style>
+<header class="hero">
+<div class="w">
+<div class="top"><span>Roadmap SKD CPNS · Target skor 500/550</span><span>Ujian (asumsi): Selasa, 2 Februari 2027</span></div>
+<div class="hg">
+<div>
+<h1>Tinggal <b id="cd">–</b> hari menuju SKD.</h1>
+<p>43 hari belajar, 8 full tryout, 1.736 soal. Centang tugas setiap selesai belajar; progres tersimpan di browser ini.</p>
+<div class="stats">
+<div class="stat"><b id="sDone">0/43</b><span>hari belajar selesai</span></div>
+<div class="stat"><b id="sMin">0</b><span>dari 4.120 menit</span></div>
+<div class="stat"><b id="sQ">0</b><span>dari 1.736 soal</span></div>
+</div>
+<div class="prog" aria-label="Progres program"><i id="pBar"></i></div>
+</div>
+<article class="today" aria-live="polite">
+<div class="when" id="tWhen"></div>
+<h3 id="tTitle"></h3>
+<div id="tMeta" class="blocks"></div>
+<div id="tAct"></div>
+<div id="tGoal" style="font-weight:600"></div>
+<div class="tnav">
+<button class="btn" id="tPrev" aria-label="Hari sebelumnya">‹ Sebelumnya</button>
+<button class="btn" id="tNow">Hari ini</button>
+<button class="btn" id="tNext" aria-label="Hari berikutnya">Berikutnya ›</button>
+<button class="btn p" id="tDone">Tandai selesai</button>
+</div>
+</article>
+</div>
+</div>
+</header>
+<nav class="sec"><div class="scroll">
+<a href="#jadwal">Jadwal</a><a href="#tryout">Tryout</a><a href="#target">Target skor</a><a href="#materi">Materi</a><a href="#fase">Fase</a><a href="#strategi">Strategi</a><a href="#rutinitas">Rutinitas</a><a href="#errorlog">Error log</a><a href="#ujian">Hari H</a><a href="#prompt">Prompt AI</a><a href="#siap">Siap ujian</a>
+</div></nav>
+
+<style>
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.fil select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+#tbl tr.rest td{color:var(--mute)}#tbl tr.now{background:light-dark(#fff0f4,#3a1430)}#tbl tr.done td:not(:first-child){opacity:.55}
+#tbl input{width:22px;height:22px;accent-color:var(--pink)}
+.ph{font-weight:700;color:var(--pink)}
+</style>
+<section id="jadwal"><div class="w">
+<h2>Jadwal harian, 14 Des 2026 – 1 Feb 2027</h2>
+<p class="lead">R = review (flashcard dan error log jatuh tempo) · M = materi · L = latihan · E = evaluasi. Minggu istirahat. Hari terlewat: pakai slot cadangan 25 Des atau 1 Jan, jangan gabungkan dua hari.</p>
+<div class="fil">
+<select id="fPh" aria-label="Filter fase"><option value="">Semua fase</option><option>F1</option><option>F2</option><option>F3</option><option>F4</option><option>F5</option><option>F6</option><option>F7</option></select>
+<select id="fK" aria-label="Filter kategori"><option value="">Semua kategori</option><option>TWK</option><option>TIU</option><option>TKP</option><option>SKD lengkap</option></select>
+<select id="fS" aria-label="Filter status"><option value="">Semua status</option><option value="0">Belum</option><option value="1">Selesai</option></select>
+<button class="btn" id="goNow">Lompat ke hari ini</button>
+</div>
+<div class="scroll"><table id="tbl" class="stack"><thead><tr><th>Selesai</th><th>Hari</th><th>Tanggal</th><th>Fase</th><th>Kategori</th><th>Topik</th><th>Aktivitas (menit)</th><th>Soal</th><th>Menit</th><th>Target</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+#toT input{width:64px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px}
+.pos{color:light-dark(#0b7a4b,#5ee0a0);font-weight:600}.neg{color:var(--pink);font-weight:600}
+#chart{width:100%;height:300px;display:block}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tryout"><div class="w">
+<h2>Tryout: target vs skormu</h2>
+<p class="lead">Isi skor setelah setiap tryout. Selisih negatif berarti jalankan aturan remedial di bawah grafik. Target disusun untuk skor awal 350–400 (estimasi, bukan data resmi).</p>
+<div class="tg">
+<div class="scroll"><table id="toT"><thead><tr><th>Tryout</th><th>Tanggal</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Target</th><th>Selisih</th></tr></thead><tbody></tbody></table></div>
+<div class="card"><svg id="chart" role="img" aria-label="Grafik target dan skor tryout"></svg>
+<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Garis biru muda = target, titik merah muda = skormu, garis putus = 500.</p></div>
+</div>
+<div class="card" style="margin-top:24px">
+<h3>Remedial jika target meleset</h3>
+<ol style="margin:0;padding-left:20px">
+<li><b>Selisih ≤15:</b> lanjut. Menit review 2 hari berikutnya untuk error log tryout itu.</li>
+<li><b>Selisih 16–40:</b> ganti hari latihan kategori yang sudah aman dengan remedial kategori yang tertinggal.</li>
+<li><b>Selisih &gt;40 atau ada kategori di bawah ambang batas:</b> turunkan semua target berikutnya 30 poin, ulang subtopik terlemah dari level mudah.</li>
+<li><b>Skor turun 2 kali berturut-turut:</b> cek tidur dan kelelahan dulu; satu hari pekan itu pakai rutinitas 60 menit.</li>
+<li><b>TKP meleset:</b> bahas ulang semua soal TKP bernilai ≤3, tulis kenapa opsi bernilai 5 lebih baik, besoknya 20 soal aspek yang sama.</li>
+</ol>
+</div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:14px}.bar b{display:flex;justify-content:space-between;font-weight:600}.bar .tr{height:28px;background:light-dark(#e6eef6,#173a5c);border-radius:6px;position:relative;overflow:hidden;margin-top:4px}
+.bar .pg{position:absolute;inset:0 auto 0 0;background:light-dark(#c9d8e6,#2b5680)}.bar .tt{position:absolute;inset:0 auto 0 0;background:var(--sky)}.bar .mx{position:absolute;right:8px;top:4px;font-size:13px;color:var(--sea)}
+.bar small{color:var(--mute)}
+</style>
+<section id="target"><div class="w">
+<h2>Target hari H: 500 = TWK 125 + TIU 160 + TKP 215</h2>
+<p class="lead">Target latihan dinaikkan ke 515 (130 + 165 + 220) sebagai cadangan. Skor 500 butuh ±91% dari nilai maksimum: menantang, tidak dijamin.</p>
+<div class="bars" id="bars"></div>
+<div class="scroll" style="margin-top:24px"><table class="stack"><thead><tr><th>Kategori</th><th>Soal</th><th>Penilaian (resmi)</th><th>Ambang batas (resmi)</th><th>Target hari H</th><th>Toleransi salah</th></tr></thead><tbody>
+<tr><td>TWK</td><td>30</td><td>Benar 5, salah/kosong 0</td><td>65</td><td>125 (25 benar)</td><td>maks. 5 salah</td></tr>
+<tr><td>TIU</td><td>35</td><td>Benar 5, salah/kosong 0</td><td>80</td><td>160 (32 benar)</td><td>maks. 3 salah</td></tr>
+<tr><td>TKP</td><td>45</td><td>Setiap opsi 1–5</td><td>166</td><td>215 (rata-rata 4,78)</td><td>maks. 10 soal bernilai 4, tidak ada ≤3</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)">Sumber ketentuan resmi: KepmenPANRB 674/2026 (110 soal, 100 menit) sebagaimana diberitakan media. Cek ulang di SSCASN. Ketiga ambang batas wajib lolos sekaligus; setelah itu peserta diperingkat, maksimal 3× kebutuhan formasi lanjut ke SKB.</p>
+<h3 style="margin-top:28px">Topik dianggap dikuasai jika keempatnya terpenuhi</h3>
+<ol><li>Akurasi ≥85% pada dua set berturut-turut (≥15 soal sedang–sulit).</li><li>Dalam batas waktu: TWK ≤35 dtk, TIU ≤70 dtk, TKP ≤30 dtk per soal.</li><li>Kesalahan yang sama tidak muncul lagi di review H+7.</li><li>Bisa menjelaskan metodenya tanpa catatan.</li></ol>
+</div></section>
+
+<style>
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ck{list-style:none;padding:0;margin:0}.ck li{border-bottom:1px solid var(--line)}.ck label{display:flex;gap:10px;padding:10px 0;cursor:pointer;min-height:44px}
+.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--pink)}.ck small{color:var(--mute);display:block}
+.ck input:checked+span{opacity:.6}
+.mh{display:flex;justify-content:space-between;align-items:baseline}.mh b{color:var(--pink)}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="materi"><div class="w">
+<h2>Checklist materi SKD: <span id="mPct">0%</span> dikuasai</h2>
+<p class="lead">Mengikuti kisi-kisi KepmenPANRB 674/2026; rincian subtopik adalah penjabaran perencanaan. H = hafalan, K = konsep, A = analisis, C = kecepatan. Centang hanya jika keempat indikator penguasaan terpenuhi.</p>
+<div class="mg" id="mat"></div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start}
+.step .lb{font-weight:700;color:var(--pink)}.step .bx{border-left:3px solid var(--sky);padding:0 0 10px 16px}.step .bx small{color:var(--mute)}
+.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:24px}.tl div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--sea);border-right:2px solid var(--bg)}
+</style>
+<section id="fase"><div class="w">
+<h2>Tujuh fase: semua materi selesai 1 Januari</h2>
+<p class="lead">Sisa 26 hari belajar setelah 1 Januari untuk latihan intensif, remedial, dan 6 dari 8 full tryout. Lebar pita = jumlah hari belajar.</p>
+<div class="tl" id="tl"></div>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.sg ul{padding-left:18px;margin:0}.sg li{margin-bottom:8px}
+@media(max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="strategi"><div class="w">
+<h2>Strategi per kategori</h2>
+<p class="lead">TWK: hafalan terstruktur + penerapan kasus. TIU: metode yang sama untuk tiap tipe soal. TKP: aturan memilih jawaban yang konsisten.</p>
+<div class="sg">
+<div class="card"><h3>TWK</h3><ul>
+<li>Satu tabel per konsensus: Pancasila (tanggal, tokoh), UUD (pasal, amandemen), lembaga negara (dasar, tugas).</li>
+<li>Flashcard 1 fakta per kartu, diulang H+1, H+3, H+7, H+14.</li>
+<li>Garis waktu 1 halaman: 1908 → 1928 → 29 Mei–1 Jun 1945 → 22 Jun → 17 Agu → 18 Agu → 1999–2002.</li>
+<li>Soal kasus: nilai apa yang diuji, opsi mana paling mewujudkannya tanpa melanggar aturan.</li>
+<li>Jebakan: benar secara fakta tapi tidak menjawab; tanggal mirip; kata mutlak; beda satu huruf di soal bahasa.</li>
+<li>Soal fakta ≤20 detik; tidak ingat → eliminasi, tebak, tandai.</li>
+</ul></div>
+<div class="card"><h3>TIU</h3><ul>
+<li>Kartu metode per tipe soal. Perbandingan kuantitatif: cari semua nilai mungkin (negatif, pecahan) → bandingkan → hasil beda-beda = "tidak dapat ditentukan".</li>
+<li>Silogisme: 4 bentuk + negasi "semua" = "ada yang tidak"; pakai Venn.</li>
+<li>Analitis: tabel dulu, syarat pasti dulu.</li>
+<li>Deret: selisih → selisih tingkat 2 → rasio → loncat → kombinasi.</li>
+<li>Hafal kuadrat 1–30, 2¹–2¹⁰, pecahan-persen umum; estimasi lalu eliminasi.</li>
+<li>30 detik belum ketemu cara → tebak terbaik, tandai, lanjut.</li>
+</ul></div>
+<div class="card"><h3>TKP: membedakan opsi yang sama-sama baik</h3><ol style="padding-left:18px;margin:0">
+<li>Buang opsi menghindar, menunda, melempar tanggung jawab, melanggar aturan.</li>
+<li>Bertindak sendiri sekarang &gt; menunggu perintah.</li>
+<li>Tuntas &gt; sebagian.</li>
+<li>Kepentingan organisasi/masyarakat &gt; pribadi, tetap sesuai aturan.</li>
+<li>Melibatkan orang lain bila masalahnya tim.</li>
+<li>TIK: aktif belajar, aman. Antiradikalisme: moderat, lapor lewat jalur resmi.</li>
+</ol><p style="font-size:14px;color:var(--mute)">Kesalahan umum: memilih yang jujur soal diri sendiri, bukan yang ideal; terlalu cepat "lapor atasan".</p></div>
+</div>
+</div></section>
+
+<section id="rutinitas"><div class="w">
+<h2>Rutinitas 60 / 90 / 120 menit</h2>
+<p class="lead">Mulai 60–90 menit setelah pulang kerja, selesai paling lambat 21.00. Bagian terberat (TIU) di awal sesi. Teknik 25 menit fokus, 5 menit jeda.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Bagian</th><th>60 menit (sibuk)</th><th>90 menit (normal)</th><th>120 menit (longgar)</th></tr></thead><tbody>
+<tr><td>Review (active recall)</td><td>10</td><td>10–15</td><td>15</td></tr>
+<tr><td>Materi</td><td>15 (kartu metode saja)</td><td>25–35</td><td>35–45</td></tr>
+<tr><td>Latihan soal</td><td>25 (15–20 soal)</td><td>30–45 (20–35 soal)</td><td>45–50 (30–40 soal)</td></tr>
+<tr><td>Evaluasi + error log</td><td>10</td><td>10–15</td><td>15–20</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+.ef{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.ef input,.ef select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;width:100%}
+.due{border-left:4px solid var(--pink)}
+</style>
+<section id="errorlog"><div class="w">
+<h2>Error log dengan review otomatis</h2>
+<p class="lead">Setiap soal salah atau ragu dicatat sekali; tanggal review H+1, H+3, H+7, H+14 dihitung otomatis (Minggu digeser ke Senin). Butir selesai jika benar tanpa catatan di H+14. Salah lagi → mulai ulang dari H+1.</p>
+<form class="ef" id="eForm">
+<input id="eSrc" placeholder="Sumber, mis. TO1 no. 47" required>
+<select id="eCat" aria-label="Kategori"><option>TWK</option><option>TIU</option><option>TKP</option></select>
+<input id="eSub" placeholder="Subtopik" required>
+<select id="eCode" aria-label="Kode kesalahan"></select>
+<input id="eNote" placeholder="Pelajaran singkat">
+<button class="btn p" type="submit">Tambah</button>
+</form>
+<div class="card due" id="eDue" style="margin-bottom:16px"></div>
+<div class="scroll"><table class="stack" id="eT"><thead><tr><th>Tanggal</th><th>Sumber</th><th>Kat.</th><th>Subtopik</th><th>Kode</th><th>Pelajaran</th><th>Review</th><th></th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:28px">Kode penyebab dan tindak lanjut</h3>
+<div class="scroll"><table class="stack" id="codeT"><thead><tr><th>Kode</th><th>Penyebab</th><th>Tindak lanjut</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="ujian"><div class="w">
+<h2>Hari H: jawab semua 110 soal</h2>
+<p class="lead">Salah dan kosong sama-sama 0 di TWK/TIU, dan setiap opsi TKP bernilai minimal 1, jadi soal kosong selalu rugi. Uji urutan ini di TO2–TO4, coba alternatif TKP → TWK → TIU di TO5, kunci yang terbaik untuk TO6–TO8.</p>
+<div class="steps" id="exam"></div>
+<div class="sg" style="margin-top:24px">
+<div class="card"><h3>Putaran</h3><ol style="padding-left:18px;margin:0"><li>Kerjakan yang bisa dalam batas waktu; mentok 30 dtk (TWK/TKP) atau 60 dtk (TIU) → tebak, tandai.</li><li>Kembali ke soal bertanda, yang paling mungkin dulu.</li><li>2–3 menit terakhir: pastikan tak ada yang kosong.</li></ol></div>
+<div class="card"><h3>Fisik dan mental</h3><ul style="padding-left:18px;margin:0"><li>Jam tidur stabil sejak pekan 6.</li><li>TO8 dikerjakan pagi sebagai gladi resik.</li><li>H-1 tanpa materi baru, tidur ≥7 jam.</li><li>Panik: berhenti 10 detik, napas 3 kali, lanjut.</li></ul></div>
+<div class="card"><h3>Administrasi</h3><ul style="padding-left:18px;margin:0"><li>Cek jadwal & lokasi di SSCASN (diumumkan 27 Jan–1 Feb 2027).</li><li>Cetak kartu peserta, siapkan identitas sesuai ketentuan.</li><li>Cek rute 1–2 hari sebelumnya.</li><li>Ikuti tata tertib di kartu peserta.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pr pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px;margin:8px 0}
+.res a{color:var(--ink)}
+@media(max-width:900px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prompt"><div class="w">
+<h2>Sumber belajar dan prompt AI</h2>
+<p class="lead">Soal buatan AI adalah latihan, bukan soal resmi atau bocoran. Wajib ada kunci dan pembahasan; fakta TWK dicek ke naskah resmi, hitungan TIU dicek sendiri.</p>
+<ul class="res">
+<li><a href="https://cat.bkn.go.id/simulasi/">Simulasi CAT BKN</a> (cat.bkn.go.id/simulasi): mengenal sistem ujian, gratis.</li>
+<li><a href="https://sscasn.bkn.go.id/">SSCASN BKN</a> (sscasn.bkn.go.id): pengumuman, kartu peserta, jadwal dan lokasi.</li>
+<li><a href="https://data-jdih.menpan.go.id/">JDIH Kementerian PANRB</a>: naskah keputusan seleksi dan ambang batas.</li>
+<li>Platform tryout gratis seperti AyoCPNS, Tryout ID, JadiASN; paket berbayar minimal 8 paket full tryout dengan pembahasan dan kunci bobot TKP.</li>
+<li>Naskah UUD 1945 dan undang-undang dari situs pemerintah; KBBI daring dan pedoman EYD V untuk bahasa.</li>
+</ul>
+<div class="pr" id="prompts"></div>
+</div></section>
+
+<section id="siap" style="background:var(--sea);color:#fff;border:0"><div class="w">
+<h2>Siap ujian: <span id="rPct">0%</span></h2>
+<p style="color:#cfe6fa;max-width:70ch">Semua tercentang pada 1 Februari = siap mengejar 500. Jika belum, target realistismu adalah rata-rata tiga tryout terakhir.</p>
+<div class="mg" id="ready"></div>
+<p style="font-size:13px;color:#a9cbe6;margin-top:28px">Centang, skor, dan error log tersimpan hanya di browser ini (bisa hilang jika data browser dihapus).</p>
+</div></section>
+
+<script>
+{
+const DAYS=[{"i":1,"d":"2026-12-14","f":"F1","k":"SKD lengkap","t":"TO1 Diagnostik: TWK, TIU, TKP","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Skor awal per kategori tercatat di tracker"},{"i":2,"d":"2026-12-15","f":"F1","k":"TWK + TIU","t":"Pembahasan TO1 bagian TWK dan TIU","a":"R0 · bahas salah+ragu 60 · klasifikasi kesalahan 20 · prioritas 10","s":0,"m":90,"g":"Error log TO1 terisi; peta kelemahan TWK/TIU"},{"i":3,"d":"2026-12-16","f":"F1","k":"TKP + TIU","t":"TKP: bahas 45 soal TO1 dengan kunci bobot · TIU: berhitung cepat (pecahan–desimal–persen, kuadrat 1–30, akar)","a":"Bahas TKP 40 · M 20 · L 25 · E 5","s":20,"m":90,"g":"Pola skor TKP 1–5 dipahami; kuadrat 1–30 hafal"},{"i":4,"d":"2026-12-17","f":"F1","k":"TWK","t":"Pancasila: sejarah perumusan (BPUPKI, PPKI, Piagam Jakarta, tokoh, tanggal), nilai tiap sila","a":"R 10 · M 35 · L 30 · E 15","s":20,"m":90,"g":"≥70% benar; 15 flashcard Pancasila dibuat"},{"i":5,"d":"2026-12-18","f":"F1","k":"TKP","t":"Cara menilai bobot jawaban; aspek Pelayanan publik dan Profesionalisme","a":"R 10 · M 30 · L 35 · E 15","s":25,"m":90,"g":"Rata-rata skor ≥4,0 per soal"},{"i":6,"d":"2026-12-19","f":"F1","k":"TIU + TWK","t":"TIU verbal: silogisme (kategoris, modus ponens/tollens, kuantor, negasi) · TWK: Pembukaan UUD 1945 (makna alinea) dan sistematika","a":"R 10 · M TIU 30 · L TIU 30 · M TWK 25 · L TWK 15 · E 10","s":30,"m":120,"g":"Silogisme ≥70%; makna 4 alinea bisa dijelaskan tanpa catatan"},{"i":0,"d":"2026-12-20","rest":1},{"i":7,"d":"2026-12-21","f":"F2","k":"TIU","t":"Deret angka: aritmatika, geometri, bertingkat, loncat, Fibonacci, campuran","a":"R 10 · M 30 · L 35 · E 15","s":25,"m":90,"g":"≥70%; ≤90 detik/soal"},{"i":8,"d":"2026-12-22","f":"F2","k":"TWK","t":"UUD 1945: amandemen I–IV, pasal kunci, lembaga negara dan kewenangannya","a":"R 10 · M 40 · L 30 · E 10","s":20,"m":90,"g":"Tabel lembaga negara selesai; ≥70%"},{"i":9,"d":"2026-12-23","f":"F2","k":"TKP","t":"Jejaring kerja dan Sosial budaya","a":"R 10 · M 25 · L 40 · E 15","s":30,"m":90,"g":"Rata-rata ≥4,2"},{"i":10,"d":"2026-12-24","f":"F2","k":"TIU","t":"Perbandingan kuantitatif; soal cerita I (perbandingan senilai/berbalik nilai, kecepatan, pekerjaan)","a":"R 10 · M 35 · L 35 · E 10","s":20,"m":90,"g":"≥70%; rumus inti masuk kartu rumus"},{"i":11,"d":"2026-12-25","f":"F2","k":"TWK + cadangan","t":"NKRI: wawasan nusantara, otonomi daerah, sejarah pergerakan (1908, 1928, 1945, mempertahankan kemerdekaan) · Bhinneka Tunggal Ika dan UU 24/2009","a":"R 10 · M 35 · L 30 · E 15 · cadangan 30 (kejar materi yang tertinggal pekan ini)","s":25,"m":120,"g":"≥70%; semua materi pekan 2 tuntas"},{"i":12,"d":"2026-12-26","f":"F2","k":"SKD lengkap","t":"TO2","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO2"},{"i":0,"d":"2026-12-27","rest":1},{"i":13,"d":"2026-12-28","f":"F2","k":"SKD lengkap","t":"Pembahasan TO2","a":"R 0 · bahas 75 · update prioritas 15","s":0,"m":90,"g":"Error log TO2 terisi"},{"i":14,"d":"2026-12-29","f":"F2","k":"TIU","t":"Figural: serial (rotasi, pencerminan, penambahan elemen), analogi gambar, penalaran matriks","a":"R 10 · M 30 · L 40 · E 10","s":25,"m":90,"g":"≥70%"},{"i":15,"d":"2026-12-30","f":"F2","k":"TWK","t":"Nasionalisme, Integritas (antikorupsi, gratifikasi), Bela negara (nilai dasar, UU 3/2002, UU 23/2019) – soal kasus","a":"R 10 · M 35 · L 35 · E 10","s":25,"m":90,"g":"≥70% pada soal kasus"},{"i":16,"d":"2026-12-31","f":"F2","k":"TKP","t":"Adaptasi terhadap perkembangan TIK; Anti radikalisme","a":"R 10 · M 25 · L 40 · E 15","s":30,"m":90,"g":"Rata-rata ≥4,3"},{"i":17,"d":"2027-01-01","f":"F2","k":"TIU + TWK + cadangan","t":"TIU verbal: penalaran induktif dan analitis (posisi, jadwal, duduk melingkar) · TWK: Bahasa Indonesia (EYD V, kata baku, kalimat efektif, ide pokok)","a":"R 10 · M TIU 25 · L TIU 25 · M TWK 20 · L TWK 20 · E 20","s":30,"m":120,"g":"Semua subtopik kisi-kisi sudah dipelajari minimal 1 kali"},{"i":18,"d":"2027-01-02","f":"F2","k":"SKD lengkap","t":"TO3","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO3"},{"i":0,"d":"2027-01-03","rest":1},{"i":19,"d":"2027-01-04","f":"F3","k":"SKD lengkap","t":"Pembahasan TO3","a":"Bahas 75 · update prioritas 15","s":0,"m":90,"g":"Error log TO3 terisi"},{"i":20,"d":"2027-01-05","f":"F3","k":"TIU","t":"Soal cerita II (untung-rugi/diskon, umur, campuran, peluang, rata-rata, himpunan) – sedang ke sulit","a":"R 10 · L 50 (berwaktu 70 dtk/soal) · E 30","s":35,"m":90,"g":"≥75%"},{"i":21,"d":"2027-01-06","f":"F3","k":"TWK","t":"Campuran 4 konsensus (Pancasila, UUD, NKRI, BTI) – sedang ke sulit, berbasis kasus","a":"R 15 · L 45 (45 dtk/soal) · E 30","s":30,"m":90,"g":"≥75%"},{"i":22,"d":"2027-01-07","f":"F3","k":"TKP","t":"Campuran 6 aspek – sedang","a":"R 10 · L 30 (45 soal, 40 dtk/soal) · E 40 (analisis bobot) · M 10","s":45,"m":90,"g":"Rata-rata ≥4,4"},{"i":23,"d":"2027-01-08","f":"F3","k":"TIU","t":"Mini tryout TIU (35 soal, 40 menit)","a":"R 10 · Mini TO 40 · bahas 40","s":35,"m":90,"g":"≥27 benar (135)"},{"i":24,"d":"2027-01-09","f":"F3","k":"SKD lengkap","t":"TO4","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO4"},{"i":0,"d":"2027-01-10","rest":1},{"i":25,"d":"2027-01-11","f":"F4","k":"SKD lengkap","t":"Pembahasan TO4","a":"Bahas 75 · update prioritas 15","s":0,"m":90,"g":"Error log TO4 terisi"},{"i":26,"d":"2027-01-12","f":"F4","k":"TIU","t":"HOTS verbal: analitis multi-syarat, silogisme bertingkat, memperkuat/memperlemah argumen","a":"R 10 · L 45 · E 35","s":25,"m":90,"g":"≥75% pada HOTS"},{"i":27,"d":"2027-01-13","f":"F4","k":"TWK","t":"Mini tryout TWK (30 soal, 25 menit) – HOTS kasus + Bahasa Indonesia","a":"R 20 · Mini TO 25 · bahas 45","s":30,"m":90,"g":"≥24 benar (120)"},{"i":28,"d":"2027-01-14","f":"F4","k":"TKP","t":"Mini tryout TKP (45 soal, 25 menit) – pilihan jawaban mirip","a":"R 15 · Mini TO 25 · bahas 50","s":45,"m":90,"g":"≥210"},{"i":29,"d":"2027-01-15","f":"F4","k":"Remedial + TIU","t":"Remedial 3 topik terlemah dari error log TO4 · TIU figural HOTS","a":"R 10 · Remedial 40 · L 30 · E 10","s":30,"m":90,"g":"3 topik terlemah naik ke ≥75%"},{"i":30,"d":"2027-01-16","f":"F4","k":"SKD lengkap","t":"TO5","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO5"},{"i":0,"d":"2027-01-17","rest":1},{"i":31,"d":"2027-01-18","f":"F5","k":"SKD lengkap","t":"Pembahasan TO5","a":"Bahas 75 · update prioritas 15","s":0,"m":90,"g":"Error log TO5 terisi"},{"i":32,"d":"2027-01-19","f":"F5","k":"TIU","t":"Speed drill numerik: 3 set × 12 soal, 60 dtk/soal","a":"Drill 36 · bahas 40 · R 14","s":36,"m":90,"g":"≥85%, ≤60 dtk/soal"},{"i":33,"d":"2027-01-20","f":"F5","k":"TWK + TKP","t":"Speed drill TWK (30 soal, 20 menit) + TKP (45 soal, 22 menit)","a":"R 10 · Drill 42 · bahas 38","s":75,"m":90,"g":"TWK ≥24 benar; TKP ≥212"},{"i":34,"d":"2027-01-21","f":"F5","k":"Campuran + remedial","t":"Review error log jatuh tempo H+7/H+14 · soal campuran 10 TWK/10 TIU/10 TKP","a":"Remedial 40 · campuran 25 · bahas 25","s":30,"m":90,"g":"Tidak ada kesalahan berulang dari error log"},{"i":35,"d":"2027-01-22","f":"F5","k":"TIU + TWK","t":"Mini tryout TIU+TWK (65 soal, 55 menit)","a":"Mini TO 55 · bahas 35","s":65,"m":90,"g":"≥57 benar"},{"i":36,"d":"2027-01-23","f":"F5","k":"SKD lengkap","t":"TO6","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO6"},{"i":0,"d":"2027-01-24","rest":1},{"i":37,"d":"2027-01-25","f":"F6","k":"SKD lengkap","t":"Pembahasan TO6","a":"Bahas 75 · update prioritas 15","s":0,"m":90,"g":"Error log TO6 terisi"},{"i":38,"d":"2027-01-26","f":"F6","k":"Remedial","t":"2 topik terlemah + 30 soal sulit sesuai topik itu","a":"R 15 · Remedial 35 · L 30 · E 10","s":30,"m":90,"g":"2 topik terlemah ≥80%"},{"i":39,"d":"2027-01-27","f":"F6","k":"SKD lengkap","t":"TO7 (urutan dan pembagian waktu persis rencana hari H)","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO7"},{"i":40,"d":"2027-01-28","f":"F7","k":"SKD lengkap + TWK","t":"Pembahasan TO7 · ringkasan hafalan TWK final (1 halaman)","a":"Bahas 60 · ringkasan 30","s":0,"m":90,"g":"Ringkasan hafalan final siap"},{"i":41,"d":"2027-01-29","f":"F7","k":"Review ringan","t":"Flashcard TWK, kartu rumus TIU, catatan pola TKP · 20 soal campuran ringan","a":"R 30 · L 20 · E 10","s":20,"m":60,"g":"Tidak ada materi baru"},{"i":42,"d":"2027-01-30","f":"F7","k":"SKD lengkap","t":"TO8 – gladi resik, kerjakan pagi hari seperti jam ujian","a":"Full tryout SKD (110 soal, 100 menit, paket baru) + 20 mnt: hitung skor per kategori, tandai soal ragu","s":110,"m":120,"g":"Lihat target TO8"},{"i":0,"d":"2027-01-31","rest":1},{"i":43,"d":"2027-02-01","f":"F7","k":"Review ringan","t":"Bahas cepat TO8 (hanya yang salah) · cek berkas dan rute ke lokasi","a":"Bahas 25 · cek administrasi 15","s":0,"m":40,"g":"Siap ujian; tidur ≥7 jam"}];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=s=>{const d=parse(s);return HR[d.getDay()]+', '+d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear()};
+const short=s=>{const d=parse(s);return d.getDate()+' '+BL[d.getMonth()]};
+const today=iso(new Date());
+let done=store.get('skd-done',{});
+const EXAM=parse('2027-02-02');
+
+/* hero */
+const cd=Math.max(0,Math.round((EXAM-parse(today))/864e5));
+document.getElementById('cd').textContent=cd;
+let idx=DAYS.findIndex(x=>x.d>=today);if(idx<0)idx=DAYS.length-1;
+const startIdx=idx;
+function stats(){
+ const st=DAYS.filter(x=>!x.rest),dn=st.filter(x=>done[x.d]);
+ document.getElementById('sDone').textContent=dn.length+'/'+st.length;
+ document.getElementById('sMin').textContent=dn.reduce((a,x)=>a+x.m,0).toLocaleString('id-ID');
+ document.getElementById('sQ').textContent=dn.reduce((a,x)=>a+x.s,0).toLocaleString('id-ID');
+ document.getElementById('pBar').style.width=(dn.length/st.length*100)+'%';
+}
+function showDay(){
+ const x=DAYS[idx];
+ const lab=x.d===today?'Hari ini · ':(x.d<today?'Sudah lewat · ':'Akan datang · ');
+ document.getElementById('tWhen').textContent=lab+fmt(x.d)+(x.rest?'':' · Hari ke-'+x.i);
+ document.getElementById('tTitle').textContent=x.rest?'Istirahat':x.t;
+ document.getElementById('tMeta').innerHTML=x.rest?'<span>Pulih, opsional 10 menit flashcard</span>':[x.f,x.k,x.m+' menit',x.s+' soal'].map(v=>'<span>'+esc(v)+'</span>').join('');
+ document.getElementById('tAct').textContent=x.rest?'':x.a;
+ document.getElementById('tGoal').textContent=x.rest?'':'Target: '+x.g;
+ const b=document.getElementById('tDone');b.hidden=!!x.rest;b.textContent=done[x.d]?'Selesai ✓ (batalkan)':'Tandai selesai';
+ if(x.d===today&&x.d>'2026-12-13'){}
+}
+document.getElementById('tPrev').onclick=()=>{if(idx>0){idx--;showDay()}};
+document.getElementById('tNext').onclick=()=>{if(idx<DAYS.length-1){idx++;showDay()}};
+document.getElementById('tNow').onclick=()=>{idx=startIdx;showDay()};
+document.getElementById('tDone').onclick=()=>{toggle(DAYS[idx].d)};
+function toggle(d){if(done[d])delete done[d];else done[d]=1;store.set('skd-done',done);stats();showDay();renderTbl()}
+
+/* table */
+const tb=document.querySelector('#tbl tbody');
+function renderTbl(){
+ const p=fPh.value,k=fK.value,s=fS.value;
+ tb.innerHTML=DAYS.filter(x=>{
+  if(x.rest)return !p&&!k&&!s;
+  if(p&&x.f!==p)return false;if(k&&!x.k.includes(k))return false;
+  if(s==='1'&&!done[x.d])return false;if(s==='0'&&done[x.d])return false;return true;
+ }).map(x=>x.rest?`<tr class="rest${x.d===today?' now':''}" id="d-${x.d}"><td></td><td>–</td><td>${fmt(x.d)}</td><td></td><td></td><td>Istirahat</td><td></td><td>0</td><td>0</td><td>Pulih</td></tr>`:
+ `<tr class="${done[x.d]?'done':''}${x.d===today?' now':''}" id="d-${x.d}"><td><input type="checkbox" data-d="${x.d}" ${done[x.d]?'checked':''} aria-label="Selesai hari ke-${x.i}"></td><td>${x.i}</td><td>${fmt(x.d)}</td><td class="ph">${x.f}</td><td>${esc(x.k)}</td><td>${esc(x.t)}</td><td>${esc(x.a)}</td><td>${x.s}</td><td>${x.m}</td><td>${esc(x.g)}</td></tr>`).join('');
+}
+const fPh=document.getElementById('fPh'),fK=document.getElementById('fK'),fS=document.getElementById('fS');
+[fPh,fK,fS].forEach(e=>e.onchange=renderTbl);
+tb.addEventListener('change',e=>{if(e.target.dataset.d)toggle(e.target.dataset.d)});
+document.getElementById('goNow').onclick=()=>{fPh.value=fK.value=fS.value='';renderTbl();const r=document.getElementById('d-'+DAYS[startIdx].d);if(r)r.scrollIntoView({block:'center'})};
+
+/* tryouts */
+const TO=[['TO1','2026-12-14',null],['TO2','2026-12-26',400],['TO3','2027-01-02',425],['TO4','2027-01-09',450],['TO5','2027-01-16',470],['TO6','2027-01-23',490],['TO7','2027-01-27',505],['TO8','2027-01-30',510]];
+let sc=store.get('skd-to',{});
+const toB=document.querySelector('#toT tbody');
+const lim={twk:150,tiu:175,tkp:225};
+function tot(n){const r=sc[n];if(!r)return null;const v=['twk','tiu','tkp'].map(k=>r[k]);return v.every(x=>x!==''&&x!=null)?v.reduce((a,b)=>a+Number(b),0):null}
+function renderTO(){
+ toB.innerHTML=TO.map(([n,d,t])=>{const r=sc[n]||{},T=tot(n),df=T!=null&&t?T-t:null;
+ return `<tr><td>${n}</td><td>${short(d)}</td>${['twk','tiu','tkp'].map(k=>`<td><input type="number" min="0" max="${lim[k]}" step="${k==='tkp'?1:5}" data-n="${n}" data-k="${k}" value="${r[k]??''}" aria-label="${n} ${k.toUpperCase()}"></td>`).join('')}<td>${T??'–'}</td><td>${t??'–'}</td><td class="${df==null?'':df>=0?'pos':'neg'}">${df==null?'–':(df>0?'+':'')+df}</td></tr>`}).join('');
+}
+toB.addEventListener('change',e=>{const i=e.target;if(!i.dataset.n)return;sc[i.dataset.n]=sc[i.dataset.n]||{};sc[i.dataset.n][i.dataset.k]=i.value;store.set('skd-to',sc);renderTO();draw()});
+const svg=document.getElementById('chart');
+function draw(){
+ const W=svg.clientWidth||600,H=300,l=40,r=20,t=20,b=40,lo=250,hi=550;
+ const x=i=>l+i*(W-l-r)/(TO.length-1),y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+ let s=`<line x1="${l}" x2="${W-r}" y1="${y(500)}" y2="${y(500)}" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="${l}" y="${y(500)-6}" font-size="12" fill="currentColor" fill-opacity=".7">500</text>`;
+ [300,400].forEach(v=>s+=`<text x="${l-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="currentColor" fill-opacity=".6">${v}</text><line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".1"/>`);
+ const tp=TO.map((o,i)=>o[2]?x(i)+','+y(o[2]):null).filter(Boolean).join(' ');
+ s+=`<polyline points="${tp}" fill="none" stroke="#8fd3ff" stroke-width="3"/>`;
+ TO.forEach((o,i)=>{if(o[2])s+=`<circle cx="${x(i)}" cy="${y(o[2])}" r="4" fill="#8fd3ff"/>`;s+=`<text x="${x(i)}" y="${H-14}" font-size="12" text-anchor="middle" fill="currentColor" fill-opacity=".7">${o[0]}</text>`});
+ const ap=TO.map((o,i)=>{const T=tot(o[0]);return T!=null?[x(i),y(Math.max(lo,T)),T]:null}).filter(Boolean);
+ if(ap.length>1)s+=`<polyline points="${ap.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#ff5c8a" stroke-width="2.5"/>`;
+ ap.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#ff5c8a"/><text x="${p[0]}" y="${p[1]+20}" font-size="12" font-weight="700" text-anchor="middle" fill="#ff5c8a">${p[2]}</text>`);
+ if(!ap.length)s+=`<text x="${W/2}" y="${y(330)}" font-size="13" text-anchor="middle" fill="currentColor" fill-opacity=".6">Skormu muncul di sini setelah diisi</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* target bars */
+document.getElementById('bars').innerHTML=[['TWK',150,65,125],['TIU',175,80,160],['TKP',225,166,215]].map(([n,m,p,t])=>`<div class="bar"><b><span>${n}</span><span>${t} / ${m}</span></b><div class="tr"><div class="tt" style="width:${t/m*100}%"></div><div class="pg" style="width:${p/m*100}%"></div><span class="mx">maks ${m}</span></div><small>Ambang batas ${p} (abu) · target ${t} (biru)</small></div>`).join('');
+
+/* materi */
+const MAT={TWK:[['Pancasila: sejarah perumusan (BPUPKI, Piagam Jakarta, PPKI, tokoh, tanggal)','H · P1'],['Pancasila: nilai sila, ideologi terbuka, kasus','K A · P1'],['UUD 1945: makna Pembukaan, sistematika, amandemen I–IV','H K · P1'],['UUD 1945: pasal kunci, lembaga negara, HAM 28A–J','H · P1'],['NKRI: wawasan nusantara, Deklarasi Djuanda, otonomi daerah','K · P2'],['Sejarah pergerakan 1908, 1928, Proklamasi','H · P2'],['Bhinneka Tunggal Ika, lambang negara, UU 24/2009','H · P2'],['Nasionalisme: konsep dan kasus','K A · P1'],['Integritas: antikorupsi, gratifikasi, konflik kepentingan','K A · P1'],['Bela negara: nilai dasar, UU 3/2002, UU 23/2019','H K · P1'],['Bahasa: EYD V, kata baku, tanda baca','H C · P2'],['Bahasa: kalimat efektif, ide pokok, simpulan','K A · P2']],
+TIU:[['Silogisme: kategoris, ponens, tollens, kuantor, negasi','K C · P1'],['Penalaran induktif: generalisasi, sebab-akibat, kuat/lemah argumen','A · P1'],['Penalaran analitis: posisi, jadwal, duduk melingkar','A C · P1'],['Berhitung: pecahan, persen, pangkat, akar','K C · P1'],['Deret angka dan huruf','A C · P1'],['Perbandingan kuantitatif','K A · P1'],['Soal cerita: kecepatan, pekerjaan, untung-rugi, umur, campuran, peluang','K A C · P1'],['Figural: serial','A C · P2'],['Figural: analogi gambar','A · P2'],['Figural: penalaran matriks','A · P2']],
+TKP:[['Pelayanan publik','K A · P1'],['Jejaring kerja','K A · P1'],['Sosial budaya','K A · P1'],['Adaptasi terhadap perkembangan TIK','K A · P1'],['Profesionalisme','K A · P1'],['Antiradikalisme','K A · P1'],['Kecepatan: 45 soal ≤22,5 menit, rata-rata ≥4,7','C · P1']]};
+let mat=store.get('skd-mat',{});
+function renderMat(){
+ let all=0,c=0;
+ document.getElementById('mat').innerHTML=Object.entries(MAT).map(([cat,items])=>{const n=items.filter((_,i)=>mat[cat+i]).length;all+=items.length;c+=n;
+ return `<div class="card"><div class="mh"><h3>${cat}</h3><b>${n}/${items.length}</b></div><ul class="ck">${items.map((it,i)=>`<li><label><input type="checkbox" data-m="${cat+i}" ${mat[cat+i]?'checked':''}><span>${it[0]}<small>${it[1]}</small></span></label></li>`).join('')}</ul></div>`}).join('');
+ document.getElementById('mPct').textContent=Math.round(c/all*100)+'%';
+}
+document.getElementById('mat').addEventListener('change',e=>{const k=e.target.dataset.m;if(!k)return;if(e.target.checked)mat[k]=1;else delete mat[k];store.set('skd-mat',mat);renderMat()});
+
+/* fase */
+const PH=[['F1','Diagnostik dan fondasi','14–19 Des',6,'TO1, pembahasan menyeluruh, fondasi hitung cepat, pola TKP, Pancasila, silogisme','Skor awal, error log pertama, prioritas belajar'],['F2','Cakupan materi lengkap','21 Des – 2 Jan',12,'1 subtopik baru per hari, mudah ke sedang, TO2 dan TO3','Seluruh kisi-kisi dipelajari; TO3 ≥425'],['F3','Latihan intensif','4–9 Jan',6,'Latihan campuran berwaktu, mini TO TIU, TO4','Akurasi ≥75%; TO4 ≥450'],['F4','Peningkatan akurasi','11–16 Jan',6,'HOTS, mini TO TWK dan TKP, remedial error log, TO5','Tak ada kesalahan berulang; TO5 ≥470'],['F5','Kecepatan dan presisi','18–23 Jan',6,'Speed drill, mini TO gabungan, review H+7/H+14, TO6','Target waktu tercapai; TO6 ≥490'],['F6','Simulasi penuh','25–27 Jan',3,'Remedial 2 topik terlemah, TO7 persis rencana hari H','TO7 ≥505; strategi hari H final'],['F7','Review akhir','28 Jan – 1 Feb',4,'Ringkasan hafalan, review ringan, TO8 gladi resik','TO8 ≥510; berkas dan rute siap']];
+const PC=['#8fd3ff','#a9dcff','#c3e6ff','#ffb3c7','#ff8fae','#ff5c8a','#ffd6e1'];
+document.getElementById('tl').innerHTML=PH.map((p,i)=>`<div style="flex:${p[3]};background:${PC[i]}" title="${p[0]} ${p[1]}">${p[0]}</div>`).join('');
+document.getElementById('steps').innerHTML=PH.map(p=>`<div class="step"><div class="lb">${p[0]}<br><small style="color:var(--mute);font-weight:400">${p[2]}</small></div><div class="bx"><b>${p[1]}</b> · ${p[3]} hari<br>${p[4]}<br><small>Output: ${p[5]}</small></div></div>`).join('');
+
+/* error log */
+const CODES=[['K1','Tidak memahami konsep','Pelajari ulang dari dasar, tulis kartu metode; review: 5 soal baru tipe sama'],['K2','Lupa materi/rumus','Buat flashcard; review: uji tanpa lihat jawaban'],['K3','Salah memahami pertanyaan','Garis bawahi kata kunci ("kecuali", "tidak"); review: ulang soal, sebut yang ditanya'],['K4','Salah menghitung','Cari langkah salah; review: 3 soal sejenis + cek balik'],['K5','Terjebak pilihan jawaban','Tulis kenapa jebakan tampak benar; review: jelaskan bedanya'],['K6','Kurang teliti','Catat detail terlewat; review: pakai checklist cek akhir'],['K7','Kehabisan waktu','Catat soal >2× batas; review: latihan dengan timer'],['K8','Salah prioritas jawaban TKP','Urutkan 5 opsi dari 5 ke 1 + alasan; review: 3 soal aspek sama']];
+document.getElementById('eCode').innerHTML=CODES.map(c=>`<option value="${c[0]}">${c[0]} ${c[1]}</option>`).join('');
+document.querySelector('#codeT tbody').innerHTML=CODES.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
+let errs=store.get('skd-err',[]);
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);if(d.getDay()===0)d.setDate(d.getDate()+1);return iso(d)};
+function renderErr(){
+ const tbody=document.querySelector('#eT tbody');
+ tbody.innerHTML=errs.map((e,i)=>`<tr><td>${short(e.d)}</td><td>${esc(e.src)}</td><td>${esc(e.cat)}</td><td>${esc(e.sub)}</td><td>${esc(e.code)}</td><td>${esc(e.note)}</td><td>${[1,3,7,14].map((n,j)=>{const rd=addD(e.base||e.d,n),ok=e.r&&e.r[j];return `<label style="display:inline-flex;gap:4px;margin-right:8px;white-space:nowrap"><input type="checkbox" data-e="${i}" data-j="${j}" ${ok?'checked':''}>H+${n} ${short(rd)}</label>`}).join('')}</td><td><button class="btn" data-x="${i}" aria-label="Hapus">Hapus</button> <button class="btn" data-z="${i}">Salah lagi</button></td></tr>`).join('')||'<tr><td colspan="8" style="color:var(--mute)">Belum ada catatan.</td></tr>';
+ const due=[];errs.forEach(e=>[1,3,7,14].forEach((n,j)=>{const rd=addD(e.base||e.d,n);if(rd<=today&&!(e.r&&e.r[j]))due.push(e.sub+' ('+e.src+', H+'+n+')')}));
+ document.getElementById('eDue').innerHTML=due.length?`<b>${due.length} review jatuh tempo hari ini:</b> ${due.map(esc).join(' · ')}`:'Tidak ada review jatuh tempo hari ini.';
+}
+document.getElementById('eForm').addEventListener('submit',ev=>{ev.preventDefault();errs.push({d:today,src:eSrc.value,cat:eCat.value,sub:eSub.value,code:eCode.value,note:eNote.value,r:[]});store.set('skd-err',errs);ev.target.reset();renderErr()});
+const eSrc=document.getElementById('eSrc'),eCat=document.getElementById('eCat'),eSub=document.getElementById('eSub'),eCode=document.getElementById('eCode'),eNote=document.getElementById('eNote');
+document.querySelector('#eT').addEventListener('click',ev=>{const t=ev.target;
+ if(t.dataset.x!=null){errs.splice(+t.dataset.x,1);store.set('skd-err',errs);renderErr()}
+ else if(t.dataset.z!=null){const e=errs[+t.dataset.z];e.base=today;e.r=[];store.set('skd-err',errs);renderErr()}
+ else if(t.dataset.e!=null){const e=errs[+t.dataset.e];e.r=e.r||[];e.r[+t.dataset.j]=t.checked;store.set('skd-err',errs);renderErr()}});
+
+/* exam */
+document.getElementById('exam').innerHTML=[['1. TWK','17 menit · ≤35 dtk/soal','Fakta cepat untuk pemanasan; cek waktu di menit 17'],['2. TKP','22 menit · ≤30 dtk/soal','Poin besar tanpa hitungan; selesai di menit 39'],['3. TIU','41 menit · ≤70 dtk (maks 90)','Paling butuh waktu; putaran pertama selesai di menit 80'],['4. Putaran 2','20 menit','Soal bertanda: TIU dulu, lalu TWK; tak ada soal kosong']].map(s=>`<div class="step"><div class="lb">${s[0]}</div><div class="bx"><b>${s[1]}</b><br>${s[2]}</div></div>`).join('');
+
+/* prompts */
+const PR=[['Belajar materi','Kamu tutor SKD CPNS. Jelaskan [subtopik] untuk persiapan [TWK/TIU/TKP]. Urutan: (1) konsep inti 5 poin, (2) fakta wajib hafal dalam tabel, (3) 3 contoh cara topik ini muncul di soal, (4) 3 jebakan umum. Sebutkan pasal/sumber resmi untuk setiap fakta agar bisa saya cek.'],['Ringkasan hafalan','Buat ringkasan hafalan 1 halaman untuk [topik] dalam tabel dan poin pendek. Tambahkan jembatan keledai untuk fakta yang mudah tertukar. Tandai fakta yang perlu saya cek ke sumber resmi.'],['Flashcard','Buat 20 flashcard tanya-jawab tentang [topik], satu fakta per kartu. Format tabel: No | Pertanyaan | Jawaban | Sumber. Campurkan pertanyaan fakta dan pemahaman ("mengapa", "apa bedanya").'],['Soal per tingkat','Buat [10] soal latihan [subtopik] tingkat [mudah/sedang/sulit/HOTS], pilihan ganda 5 opsi seperti SKD. Jangan tampilkan kunci dulu. Setelah saya jawab, beri kunci, pembahasan langkah demi langkah, dan cara cepat. Ini soal latihan buatan AI, bukan soal resmi atau bocoran.'],['Mini/full tryout','Buat mini tryout [TKP] [45] soal berformat SKD, merata di 6 aspek TKP. Setiap opsi berbobot 1–5 berbeda. Simpan kunci sampai saya selesai, lalu hitung skor dan jelaskan bobot tiap opsi. (Untuk full tryout, minta per bagian: 30 TWK, 35 TIU, 45 TKP.)'],['Bahas jawaban salah','Saya salah di soal ini: [soal, opsi, jawaban saya, kunci]. Jelaskan (1) kenapa kunci benar, (2) kenapa jawaban saya salah, (3) kode kesalahan saya: K1 konsep, K2 lupa, K3 salah paham soal, K4 salah hitung, K5 jebakan, K6 kurang teliti, K7 waktu, K8 prioritas TKP, (4) 2 soal baru yang mirip.'],['Remedial','Akurasi saya di [subtopik] masih [55]%. Kesalahan tersering: [contoh]. Buat sesi remedial 30 menit: penjelasan ulang dari dasar, 1 contoh bersama, lalu 8 soal bertingkat (3 mudah, 3 sedang, 2 sulit) satu per satu, tunggu jawaban saya tiap soal.'],['Uji pemahaman','Uji pemahaman saya tentang [topik] dengan tanya jawab. Satu pertanyaan per giliran, dari mudah naik ke sulit. Jika salah, beri petunjuk dulu. Setelah 10 pertanyaan, beri nilai dan daftar bagian yang harus diulang.']];
+document.getElementById('prompts').innerHTML=PR.map((p,i)=>`<div class="card"><div class="mh"><h3>${p[0]}</h3><button class="btn" data-c="${i}">Salin</button></div><pre>${esc(p[1])}</pre></div>`).join('');
+document.getElementById('prompts').addEventListener('click',async e=>{const i=e.target.dataset.c;if(i==null)return;try{await navigator.clipboard.writeText(PR[+i][1]);e.target.textContent='Tersalin'}catch(err){e.target.textContent='Salin manual'}setTimeout(()=>e.target.textContent='Salin',1500)});
+
+/* ready */
+const RD={'Materi & latihan':['≥27 dari 29 subtopik materi tercentang','Ringkasan hafalan TWK final diulang ≥2 kali','Kartu metode TIU lengkap','Tak ada butir K1/K8 yang belum lewat H+7','≥1.500 soal dikerjakan','≥7 dari 8 full tryout dikerjakan dan dibahas'],'Skor & kecepatan':['Rata-rata TO6–TO8 ≥500','Tak ada TO6–TO8 di bawah 485','3 ambang batas lolos di semua tryout sejak TO3','TWK ≥25 benar dalam ≤17,5 menit','TIU ≥32 benar dalam ≤41 menit','TKP ≥215 dalam ≤22,5 menit','110 soal terjawab, sisa waktu ≥10 menit'],'Fisik & administrasi':['Jam tidur stabil sejak pekan 6','Tidur ≥7 jam malam sebelum ujian','Jadwal dan lokasi dicek di SSCASN','Kartu peserta dicetak, identitas siap','Rute dan waktu tempuh dicek','Pakaian dan barang bawaan disiapkan']};
+let rd=store.get('skd-rd',{});
+function renderRd(){let a=0,c=0;document.getElementById('ready').innerHTML=Object.entries(RD).map(([g,it])=>`<div><h3>${g}</h3><ul class="ck">${it.map((t,i)=>{a++;if(rd[g+i])c++;return `<li style="border-color:#1d4266"><label><input type="checkbox" data-r="${g+i}" ${rd[g+i]?'checked':''}><span>${t}</span></label></li>`}).join('')}</ul></div>`).join('');document.getElementById('rPct').textContent=Math.round(c/a*100)+'%'}
+document.getElementById('ready').addEventListener('change',e=>{const k=e.target.dataset.r;if(!k)return;if(e.target.checked)rd[k]=1;else delete rd[k];store.set('skd-rd',rd);renderRd()});
+
+stats();showDay();renderTbl();renderTO();draw();renderMat();renderErr();renderRd();
+}
+</script>
+</body>
+</html>
